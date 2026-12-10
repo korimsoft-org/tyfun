@@ -1,6 +1,6 @@
 import {Predicate} from '../custom-types';
-import {isEqual} from 'lodash';
+import {deepEqual} from './deepEqual';
 
 export function byValue<T>(pattern: T): Predicate<T> {
-    return (item: T) => isEqual(item, pattern);
+    return (item: T) => deepEqual(item, pattern);
 }

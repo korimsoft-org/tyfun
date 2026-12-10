@@ -99,6 +99,9 @@ const config = aBuilder<Config>()
   .build();
 ```
 
+The builder works on deep copies: changing the template after creating the builder, or changing a built object, changes neither later builds nor the template.
+Functions in the template are not copied, so a built object holds the same function.
+
 ## Filters and Predicates
 
 TyFun provides predicate helpers that can be used with array methods such as `filter`, `find`, and `some`.
@@ -136,6 +139,8 @@ const admins = users.filter(byProperty('role', 'admin'));
 ### `byValue(pattern)`
 
 Creates a predicate that matches values using deep equality.
+Arrays, plain objects, class instances, `Map`, `Set` and `Date` are compared by content, and `Map` entries and `Set` members in any order.
+An object matches only an object of the same class, and a function matches only the same function.
 
 ```typescript
 import { byValue } from 'korimsoft-tyfun';
