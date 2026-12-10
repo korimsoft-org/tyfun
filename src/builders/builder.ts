@@ -1,4 +1,4 @@
-import { cloneDeep } from 'lodash';
+import { deepClone } from './deepClone';
 
 type WithMethodName<K extends string> =
     K extends `${infer T}${string}`
@@ -16,11 +16,11 @@ export type Builder<T> = BuilderMethods<T> & {
 };
 
 export function aBuilder<T extends Record<string, any>>(template: Partial<T> = {}): Builder<T> {
-    const builtObject: Partial<T> = cloneDeep(template);
+    const builtObject: Partial<T> = deepClone(template);
     const handler = {
         get(target: Builder<T>, key: string) {
             if (key === 'build') {
-                return () => cloneDeep(builtObject) as T;
+                return () => deepClone(builtObject) as T;
             }
             else {
                 const propName = resolvePropertyName(key);

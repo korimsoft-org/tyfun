@@ -1,4 +1,8 @@
-import {aBuilder} from '../../src/builders/builder';
+import {aBuilder, Builder} from '../../src/builders/builder';
+
+class Point {
+  constructor(public x: number) {}
+}
 
 describe('A generic object builder', () => {
   interface TestingObject {
@@ -46,7 +50,7 @@ describe('A generic object builder', () => {
     const prototype: TestingObject = {
       stringProperty: 'original',
       numberProperty: 1024,
-      objectProperty: { someProp: test },
+      objectProperty: { someProp: 'test' },
       arrayProperty: [1, 2, 4, 8, 16],
     };
 
@@ -96,6 +100,102 @@ describe('A generic object builder', () => {
       numberProperty: 1024,
       objectProperty: { someProp: 'test' },
       arrayProperty: [1, 2, 4, 8, 16],
+    });
+  });
+
+  describe('Copying the template', () => {
+    type RichObject = {
+      nested: { inner: { value: number } };
+      list: number[][];
+      map: Map<string, { value: number }>;
+      set: Set<number>;
+      date: Date;
+      callback: () => number;
+      point: Point;
+    };
+
+    const callback: () => number = () => 42;
+
+    function aTemplate(): RichObject {
+      return {
+        nested: { inner: { value: 1 } },
+        list: [[1, 2], [3]],
+        map: new Map([['key', { value: 1 }]]),
+        set: new Set([1, 2]),
+        date: new Date(1000),
+        callback,
+        point: new Point(1),
+      };
+    }
+
+    it('Builds an object equal to the template', () => {
+      const template: RichObject = aTemplate();
+
+      expect(aBuilder<RichObject>(template).build()).toEqual(aTemplate());
+    });
+
+    it.each([
+      { description: 'nested object', property: 'nested' as const },
+      { description: 'array', property: 'list' as const },
+      { description: 'Map', property: 'map' as const },
+      { description: 'Set', property: 'set' as const },
+      { description: 'Date', property: 'date' as const },
+      { description: 'class instance', property: 'point' as const },
+    ])('Copies a $description instead of sharing it with the template', ({ property }) => {
+      const template: RichObject = aTemplate();
+
+      const built: RichObject = aBuilder<RichObject>(template).build();
+
+      expect(built[property]).not.toBe(template[property]);
+      expect(built[property]).toEqual(template[property]);
+    });
+
+    it('Copies the values inside a Map, a nested object and an array', () => {
+      const template: RichObject = aTemplate();
+
+      const built: RichObject = aBuilder<RichObject>(template).build();
+
+      expect(built.map.get('key')).not.toBe(template.map.get('key'));
+      expect(built.nested.inner).not.toBe(template.nested.inner);
+      expect(built.list[0]).not.toBe(template.list[0]);
+    });
+
+    it('Keeps a function as the same function', () => {
+      const built: RichObject = aBuilder<RichObject>(aTemplate()).build();
+
+      expect(built.callback).toBe(callback);
+    });
+
+    it('Keeps the class of a class instance', () => {
+      const built: RichObject = aBuilder<RichObject>(aTemplate()).build();
+
+      expect(built.point).toBeInstanceOf(Point);
+    });
+
+    it('Leaves the template and later builds unchanged when a built object is changed', () => {
+      const template: RichObject = aTemplate();
+      const builder: Builder<RichObject> = aBuilder<RichObject>(template);
+
+      const first: RichObject = builder.build();
+      first.nested.inner.value = 99;
+      first.list[0]?.push(99);
+      first.map.set('other', { value: 2 });
+      first.set.add(99);
+      first.date.setTime(0);
+      first.point.x = 99;
+
+      expect(template).toEqual(aTemplate());
+      expect(builder.build()).toEqual(aTemplate());
+    });
+
+    it('Is not affected by changes to the template after the builder was created', () => {
+      const template: RichObject = aTemplate();
+      const builder: Builder<RichObject> = aBuilder<RichObject>(template);
+
+      template.nested.inner.value = 99;
+      template.map.set('other', { value: 2 });
+
+      expect(builder.build()).toEqual(aTemplate());
     });
   });
 });
