@@ -1,3 +1,3 @@
-export * from './objectWithId';
-export * from './objectMap';
-export * from './predicate';
+export * from './objectWithId.ts';
+export * from './objectMap.ts';
+export * from './predicate.ts';

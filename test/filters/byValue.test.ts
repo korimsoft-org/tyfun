@@ -1,4 +1,4 @@
-import {byValue} from '../../src/filters/byValue';
+import {byValue} from '../../src/filters/byValue.ts';
 
 class Point {
     constructor(public x: number) {}

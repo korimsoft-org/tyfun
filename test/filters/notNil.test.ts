@@ -1,4 +1,4 @@
-import {notNil} from '../../src';
+import {notNil} from '../../src/index.ts';
 
 describe('notNil', () => {
     it.each([

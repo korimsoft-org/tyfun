@@ -1,6 +1,6 @@
-import {Predicate} from '../custom-types';
-import {isNil} from '../value-checks';
-import {not} from './not';
+import {Predicate} from '../custom-types/index.ts';
+import {isNil} from '../value-checks/index.ts';
+import {not} from './not.ts';
 
 export function and<T>(...predicates: Predicate<T>[]): Predicate<T> {
     return (argument: T) => !predicates

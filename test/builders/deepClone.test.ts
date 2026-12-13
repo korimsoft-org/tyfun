@@ -1,4 +1,4 @@
-import {deepClone} from '../../src/builders/deepClone';
+import {deepClone} from '../../src/builders/deepClone.ts';
 
 class Point {
     constructor(public x: number) {}

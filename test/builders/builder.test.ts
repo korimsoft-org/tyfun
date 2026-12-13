@@ -1,4 +1,4 @@
-import {aBuilder, Builder} from '../../src/builders/builder';
+import {aBuilder, Builder} from '../../src/builders/builder.ts';
 
 class Point {
   constructor(public x: number) {}
