@@ -1,3 +1,3 @@
-export * from './mapper';
-export * from './identity';
-export * from './extractAProperty';
+export * from './mapper.ts';
+export * from './identity.ts';
+export * from './extractAProperty.ts';

@@ -1,4 +1,4 @@
-import {not} from "../../src";
+import {not} from "../../src/index.ts";
 
 describe('An operator that negates a predicate result when called', () => {
     it.each([

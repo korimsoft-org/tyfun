@@ -1,4 +1,4 @@
-import {byProperty} from "../../src";
+import {byProperty} from "../../src/index.ts";
 
 describe('byProperty', () => {
     type TestParam = {

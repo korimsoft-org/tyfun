@@ -1,4 +1,4 @@
-import {itemIsNil} from '../../src/filters/itemIsNil';
+import {itemIsNil} from '../../src/filters/itemIsNil.ts';
 
 
 describe('isNil', () => {

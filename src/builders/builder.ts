@@ -1,4 +1,4 @@
-import { deepClone } from './deepClone';
+import { deepClone } from './deepClone.ts';
 
 type WithMethodName<K extends string> =
     K extends `${infer T}${string}`

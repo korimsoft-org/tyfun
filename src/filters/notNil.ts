@@ -1,6 +1,6 @@
-import {Predicate} from '../custom-types';
-import {itemIsNil} from './itemIsNil'
-import {not} from '../operators';
+import {Predicate} from '../custom-types/index.ts';
+import {itemIsNil} from './itemIsNil.ts'
+import {not} from '../operators/index.ts';
 
 export function notNil<T>(): Predicate<T> {
     return not<T>(itemIsNil<T>());

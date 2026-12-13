@@ -1,2 +1,2 @@
-export * from './not';
-export * from './and';
+export * from './not.ts';
+export * from './and.ts';

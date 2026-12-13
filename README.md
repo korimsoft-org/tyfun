@@ -16,12 +16,6 @@ Use with care, as there may be incompatible changes between versions.
 ## Installation
 
 ```bash
-npm install --save korimsoft-tyfun@latest
-```
-
-or with pnpm:
-
-```bash
 pnpm add korimsoft-tyfun@latest
 ```
 
@@ -31,6 +25,28 @@ Import utilities directly from the package root:
 
 ```typescript
 import { aBuilder, byId, notNil, extractId, isNil } from 'korimsoft-tyfun';
+```
+
+### In Node and in the browser
+
+The package is plain ES modules (one `.js` file per source file, with type declarations), so it works without a build step of its own:
+
+- **Node**: `import { byId } from 'korimsoft-tyfun'`, or `const { byId } = require('korimsoft-tyfun')` (Node 22 or newer can `require()` ES modules).
+- **Bundlers** (Vite, webpack, esbuild, Metro): import it as above. Unused functions are left out of the app's bundle.
+- **Browser without a bundler**: serve the folder `node_modules/korimsoft-tyfun/dist/` (here as `tyfun/`) and load it as a module:
+
+```html
+<script type="module">
+  import { byId } from './tyfun/index.js';
+  console.log([{ id: 1 }, { id: 2 }].filter(byId(2))); // [{ id: 2 }]
+</script>
+```
+
+- **Jest in your project**: Jest runs CommonJS and doesn't compile `node_modules` by default, so it can't load ES modules from there. Let your Jest transform compile tyfun too, for example with ts-jest:
+
+```js
+transform: { '^.+\\.[tj]sx?$': ['ts-jest', { tsconfig: { allowJs: true } }] },
+transformIgnorePatterns: ['/node_modules/(?!(\\.pnpm/)?korimsoft-tyfun)'],
 ```
 
 ## Feature Overview

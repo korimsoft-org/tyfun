@@ -1,4 +1,4 @@
-import { identity } from '../../src/mappers/identity';
+import { identity } from '../../src/mappers/identity.ts';
 
 describe('Identity', () => {
     it.each(

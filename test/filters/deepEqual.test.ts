@@ -1,4 +1,4 @@
-import {deepEqual} from '../../src/filters/deepEqual';
+import {deepEqual} from '../../src/filters/deepEqual.ts';
 
 class Point {
     constructor(public x: number) {}

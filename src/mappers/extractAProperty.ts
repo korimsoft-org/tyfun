@@ -1,5 +1,5 @@
-import {ObjectWithId} from '../custom-types';
-import {Mapper} from './mapper';
+import {ObjectWithId} from '../custom-types/index.ts';
+import {Mapper} from './mapper.ts';
 
 export function extractId<Tid>(item: ObjectWithId<Tid>): Tid {
   return extractAProperty<ObjectWithId<Tid>, Tid>('id')(item);
