@@ -42,12 +42,33 @@ The package is plain ES modules (one `.js` file per source file, with type decla
 </script>
 ```
 
-- **Jest in your project**: Jest runs CommonJS and doesn't compile `node_modules` by default, so it can't load ES modules from there. Let your Jest transform compile tyfun too, for example with ts-jest:
+- **Jest in your project**: Jest runs CommonJS and doesn't compile `node_modules` by default, so it can't load ES modules from there. Let Jest convert tyfun's `.js` files to CommonJS with a small transform that uses TypeScript, for example `jest.esm-to-cjs.js` (an ES module, so in a project with `"type": "module"`; otherwise write it with `require` and `module.exports`):
 
 ```js
-transform: { '^.+\\.[tj]sx?$': ['ts-jest', { tsconfig: { allowJs: true } }] },
+import ts from 'typescript';
+
+export default {
+  process(sourceText, sourcePath) {
+    const { outputText, sourceMapText } = ts.transpileModule(sourceText, {
+      fileName: sourcePath,
+      compilerOptions: { module: ts.ModuleKind.CommonJS, target: ts.ScriptTarget.ES2021, allowJs: true, sourceMap: true },
+    });
+    return { code: outputText, map: sourceMapText };
+  },
+};
+```
+
+and in the Jest config:
+
+```js
+transform: {
+  '^.+\\.tsx?$': 'ts-jest', // your own TypeScript, as before
+  '^.+\\.js$': '<rootDir>/jest.esm-to-cjs.js',
+},
 transformIgnorePatterns: ['/node_modules/(?!(\\.pnpm/)?korimsoft-tyfun)'],
 ```
+
+ts-jest with `allowJs` is not enough: it leaves the `.js` files in `node_modules` unchanged.
 
 ## Feature Overview
 
