@@ -1,11 +1,19 @@
 import {byValue} from '../../src/filters/byValue.ts';
 
 class Point {
-    constructor(public x: number) {}
+    x: number;
+
+    constructor(x: number) {
+        this.x = x;
+    }
 }
 
 class OtherPoint {
-    constructor(public x: number) {}
+    x: number;
+
+    constructor(x: number) {
+        this.x = x;
+    }
 }
 
 describe('byValue', () => {

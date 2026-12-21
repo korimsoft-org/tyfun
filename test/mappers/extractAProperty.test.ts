@@ -1,6 +1,6 @@
 import {extractAProperty, extractId} from '../../src/mappers/extractAProperty.ts';
-import {ObjectWithId} from '../../src/custom-types/objectWithId.ts';
-import {HasTestDescription} from '../testHelpers/hasTestDescription.ts';
+import type {ObjectWithId} from '../../src/custom-types/objectWithId.ts';
+import type {HasTestDescription} from '../testHelpers/hasTestDescription.ts';
 
 describe('extractId', () => {
   it('Should extract an Id property from an object', () => {

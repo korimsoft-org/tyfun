@@ -1,6 +1,6 @@
 import {byId} from '../../src/index.ts';
-import {ObjectWithId} from '../../src/index.ts';
-import {HasTestDescription} from '../testHelpers/hasTestDescription.ts';
+import type {ObjectWithId} from '../../src/index.ts';
+import type {HasTestDescription} from '../testHelpers/hasTestDescription.ts';
 
 type TestParams = {
   searchedId: string | number;

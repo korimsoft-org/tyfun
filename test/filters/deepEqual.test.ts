@@ -1,11 +1,19 @@
 import {deepEqual} from '../../src/filters/deepEqual.ts';
 
 class Point {
-    constructor(public x: number) {}
+    x: number;
+
+    constructor(x: number) {
+        this.x = x;
+    }
 }
 
 class OtherPoint {
-    constructor(public x: number) {}
+    x: number;
+
+    constructor(x: number) {
+        this.x = x;
+    }
 }
 
 describe('deepEqual', () => {

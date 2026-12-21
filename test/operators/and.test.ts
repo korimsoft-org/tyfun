@@ -1,4 +1,4 @@
-import {and, Predicate} from '../../src/index.ts';
+import {and, type Predicate} from '../../src/index.ts';
 
 describe('and operator', () => {
     it.each([

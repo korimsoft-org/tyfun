@@ -1,4 +1,4 @@
-import {Predicate} from '../custom-types/index.ts';
+import type {Predicate} from '../custom-types/index.ts';
 import {isNil} from '../value-checks/index.ts';
 import {not} from './not.ts';
 

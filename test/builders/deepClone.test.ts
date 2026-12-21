@@ -1,7 +1,11 @@
 import {deepClone} from '../../src/builders/deepClone.ts';
 
 class Point {
-    constructor(public x: number) {}
+    x: number;
+
+    constructor(x: number) {
+        this.x = x;
+    }
 }
 
 describe('deepClone', () => {
