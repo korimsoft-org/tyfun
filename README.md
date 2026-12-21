@@ -42,10 +42,10 @@ The package is plain ES modules (one `.js` file per source file, with type decla
 </script>
 ```
 
-- **Jest in your project**: Jest runs CommonJS and doesn't compile `node_modules` by default, so it can't load ES modules from there. Let your Jest transform compile tyfun too, for example with ts-jest:
+- **Jest in your project**: Jest runs CommonJS and doesn't compile `node_modules` by default, so it can't load ES modules from there. Let your Jest transform compile tyfun too, for example with `@swc/jest`:
 
 ```js
-transform: { '^.+\\.[tj]sx?$': ['ts-jest', { tsconfig: { allowJs: true } }] },
+transform: { '^.+\\.js$': ['@swc/jest', { module: { type: 'commonjs' } }] },
 transformIgnorePatterns: ['/node_modules/(?!(\\.pnpm/)?korimsoft-tyfun)'],
 ```
 

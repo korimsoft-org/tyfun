@@ -1,7 +1,11 @@
-import {aBuilder, Builder} from '../../src/builders/builder.ts';
+import {aBuilder, type Builder} from '../../src/builders/builder.ts';
 
 class Point {
-  constructor(public x: number) {}
+  x: number;
+
+  constructor(x: number) {
+    this.x = x;
+  }
 }
 
 describe('A generic object builder', () => {
