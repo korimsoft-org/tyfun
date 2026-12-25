@@ -291,6 +291,19 @@ isNil('hello'); // false
 isNil(0); // false
 ```
 
+### `isJsonObject(value)`
+
+Checks whether a value from parsed JSON is an object, and narrows its type to `JsonObject`. An array, `null` and `undefined` are not.
+
+```typescript
+import { isJsonObject } from 'korimsoft-tyfun';
+
+isJsonObject({ a: 1 }); // true
+isJsonObject([1]); // false
+isJsonObject(null); // false
+isJsonObject(undefined); // false
+```
+
 ## Custom Types
 
 TyFun exports several reusable TypeScript types.
@@ -318,6 +331,16 @@ const usersById: ObjectMap<{ name: string }> = {
   'user-1': { name: 'Alice' },
   'user-2': { name: 'Bob' }
 };
+```
+
+### `JsonObject`
+
+Represents an object from parsed JSON, whose values are not checked yet.
+
+```typescript
+import type { JsonObject } from 'korimsoft-tyfun';
+
+const file: JsonObject = JSON.parse('{"version": 7}');
 ```
 
 ### `Predicate<T>`
@@ -372,11 +395,13 @@ The package currently exports:
 ### Value Checks
 
 - `isNil`
+- `isJsonObject`
 
 ### Custom Types
 
 - `ObjectWithId`
 - `ObjectMap`
+- `JsonObject`
 - `Predicate`
 
 ## Releasing

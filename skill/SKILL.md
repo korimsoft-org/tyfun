@@ -158,6 +158,15 @@ import { isNil } from 'korimsoft-tyfun';
 if (isNil(user)) throw new Error('User not found');
 ```
 
+#### `isJsonObject(value)`
+Returns `true` for an object from parsed JSON and narrows it to `JsonObject`
+(`Record<string, unknown>`); `false` for an array, `null` and `undefined`.
+```ts
+import { isJsonObject } from 'korimsoft-tyfun';
+const file: unknown = JSON.parse(text);
+if (!isJsonObject(file)) throw new Error('Not an object');
+```
+
 ---
 
 ### Custom Types
@@ -191,3 +200,4 @@ const getName: Mapper<User, string> = u => u.name;
 | Compose predicates | `and()` / `not()` |
 | Extract ids from array | `.map(extractId)` |
 | Null/undefined check | `isNil(value)` |
+| Parsed JSON is an object | `isJsonObject(value)` |
