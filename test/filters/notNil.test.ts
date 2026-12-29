@@ -13,4 +13,12 @@ describe('notNil', () => {
             expect(notNil()(input)).toEqual(expected);
         }
     )
+
+    it('Should remove null and undefined from the item type of a filtered array', () => {
+        const hits: (string | null | undefined)[] = ['kick', undefined, 'hiHat', null];
+
+        const soundingHits: string[] = hits.filter(notNil());
+
+        expect(soundingHits).toEqual(['kick', 'hiHat']);
+    });
 })
