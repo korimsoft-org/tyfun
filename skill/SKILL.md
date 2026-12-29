@@ -31,6 +31,8 @@ stability is needed.**
 
 ### Builders
 
+For data objects only (plain objects that hold values), not for class instances.
+
 #### `aBuilder<T>(template?)`
 
 Fluent builder for plain objects. Generates `with<PropertyName>()` methods for

@@ -1,5 +1,4 @@
 import { deepClone } from './deepClone.ts';
-import { shallowClone } from './shallowClone.ts';
 
 type WithMethodName<K extends string> =
     K extends `${infer T}${string}`
@@ -21,7 +20,7 @@ export function aBuilder<T extends Record<string, any>>(template: Partial<T> = {
 }
 
 export function aShallowBuilder<T extends Record<string, any>>(template: Partial<T> = {}): Builder<T> {
-    return createBuilder<T>(template, shallowClone);
+    return createBuilder<T>(template, (original: Partial<T>) => ({ ...original }));
 }
 
 function createBuilder<T extends Record<string, any>>(

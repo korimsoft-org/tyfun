@@ -60,6 +60,8 @@ transformIgnorePatterns: ['/node_modules/(?!(\\.pnpm/)?korimsoft-tyfun)'],
 
 ## Builders
 
+The builders are intended for data objects: plain objects that only hold values. Don't use them to build class instances. `aShallowBuilder`, for example, always returns a plain object, without the class and methods of its template.
+
 ### `aBuilder<T>()`
 
 Creates a fluent builder for plain TypeScript objects.
