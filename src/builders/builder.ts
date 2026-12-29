@@ -16,11 +16,22 @@ export type Builder<T> = BuilderMethods<T> & {
 };
 
 export function aBuilder<T extends Record<string, any>>(template: Partial<T> = {}): Builder<T> {
-    const builtObject: Partial<T> = deepClone(template);
+    return createBuilder<T>(template, deepClone);
+}
+
+export function aShallowBuilder<T extends Record<string, any>>(template: Partial<T> = {}): Builder<T> {
+    return createBuilder<T>(template, (original: Partial<T>) => ({ ...original }));
+}
+
+function createBuilder<T extends Record<string, any>>(
+    template: Partial<T>,
+    clone: (original: Partial<T>) => Partial<T>,
+): Builder<T> {
+    const builtObject: Partial<T> = clone(template);
     const handler = {
         get(target: Builder<T>, key: string) {
             if (key === 'build') {
-                return () => deepClone(builtObject) as T;
+                return () => clone(builtObject) as T;
             }
             else {
                 const propName = resolvePropertyName(key);

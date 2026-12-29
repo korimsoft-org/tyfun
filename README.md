@@ -60,6 +60,8 @@ transformIgnorePatterns: ['/node_modules/(?!(\\.pnpm/)?korimsoft-tyfun)'],
 
 ## Builders
 
+The builders are intended for data objects: plain objects that only hold values. Don't use them to build class instances. `aShallowBuilder`, for example, always returns a plain object, without the class and methods of its template.
+
 ### `aBuilder<T>()`
 
 Creates a fluent builder for plain TypeScript objects.
@@ -117,6 +119,29 @@ const config = aBuilder<Config>()
 
 The builder works on deep copies: changing the template after creating the builder, or changing a built object, changes neither later builds nor the template.
 Functions in the template are not copied, so a built object holds the same function.
+
+### `aShallowBuilder<T>()`
+
+Works like `aBuilder<T>()`, but copies only the object itself, not the values inside it. Use it when the object holds large arrays or deeply nested data and the deep copies of `aBuilder` are too slow.
+
+```typescript
+import { aShallowBuilder } from 'korimsoft-tyfun';
+
+type Dataset = {
+  name: string;
+  samples: number[];
+};
+
+const samples: number[] = new Array(1_000_000).fill(0);
+
+const dataset = aShallowBuilder<Dataset>({ samples })
+  .withName('silence')
+  .build();
+
+dataset.samples === samples; // true, the array is shared
+```
+
+Nested objects and arrays are shared between the template, the builder and every built object: `dataset.samples.push(1)` changes all of them. Replacing a whole property, such as `dataset.name = 'noise'`, changes only that one object.
 
 ## Filters and Predicates
 
@@ -370,6 +395,7 @@ The package currently exports:
 ### Builders
 
 - `aBuilder`
+- `aShallowBuilder`
 - `Builder`
 
 ### Filters
