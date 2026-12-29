@@ -197,14 +197,14 @@ const enabledValues = values.filter(byValue({ enabled: true }));
 
 ### `notNil()`
 
-Creates a predicate that excludes `null` and `undefined`.
+Creates a predicate that excludes `null` and `undefined`, also from the type of the filtered array.
 
 ```typescript
 import { notNil } from 'korimsoft-tyfun';
 
 const values = ['hello', null, 'world', undefined];
 
-const definedValues = values.filter(notNil());
+const definedValues: string[] = values.filter(notNil());
 ```
 
 ### `itemIsNil()`

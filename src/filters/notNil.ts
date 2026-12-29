@@ -1,7 +1,5 @@
-import type {Predicate} from '../custom-types/index.ts';
-import {itemIsNil} from './itemIsNil.ts'
-import {not} from '../operators/index.ts';
+import {isNil} from '../value-checks/index.ts';
 
-export function notNil<T>(): Predicate<T> {
-    return not<T>(itemIsNil<T>());
+export function notNil<T>(): (item: T) => item is NonNullable<T> {
+    return (item: T): item is NonNullable<T> => !isNil(item);
 }
