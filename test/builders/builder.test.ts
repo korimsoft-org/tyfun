@@ -1,4 +1,4 @@
-import {aBuilder, type Builder} from '../../src/builders/builder.ts';
+import {aBuilder, aShallowBuilder, type Builder} from '../../src/builders/builder.ts';
 
 class Point {
   x: number;
@@ -201,5 +201,64 @@ describe('A generic object builder', () => {
 
       expect(builder.build()).toEqual(aTemplate());
     });
+  });
+});
+
+describe('A shallow object builder', () => {
+  type Dataset = {
+    name: string;
+    samples: number[];
+  };
+
+  it('Builds an object from the template and the values set', () => {
+    const dataset: Dataset = aShallowBuilder<Dataset>({ name: 'original', samples: [1, 2] })
+      .withName('changed')
+      .build();
+
+    expect(dataset).toEqual({ name: 'changed', samples: [1, 2] });
+  });
+
+  it('Shares a nested value of the template with every built object', () => {
+    const samples: number[] = [1, 2];
+    const builder: Builder<Dataset> = aShallowBuilder<Dataset>({ name: 'original', samples });
+
+    expect(builder.build().samples).toBe(samples);
+    expect(builder.build().samples).toBe(samples);
+  });
+
+  it('Shares a value set by a with method with the built object', () => {
+    const samples: number[] = [1, 2];
+
+    const dataset: Dataset = aShallowBuilder<Dataset>().withName('new').withSamples(samples).build();
+
+    expect(dataset.samples).toBe(samples);
+  });
+
+  it('Leaves the template and later builds unchanged when a property of a built object is replaced', () => {
+    const template: Dataset = { name: 'original', samples: [1, 2] };
+    const builder: Builder<Dataset> = aShallowBuilder<Dataset>(template);
+
+    const firstDataset: Dataset = builder.build();
+    firstDataset.name = 'replaced';
+
+    expect(template.name).toBe('original');
+    expect(builder.build().name).toBe('original');
+  });
+
+  it('Leaves the template unchanged when a with method sets a property', () => {
+    const template: Dataset = { name: 'original', samples: [1, 2] };
+
+    aShallowBuilder<Dataset>(template).withName('changed');
+
+    expect(template.name).toBe('original');
+  });
+
+  it('Is not affected when a property of the template is replaced after the builder was created', () => {
+    const template: Dataset = { name: 'original', samples: [1, 2] };
+    const builder: Builder<Dataset> = aShallowBuilder<Dataset>(template);
+
+    template.name = 'replaced';
+
+    expect(builder.build().name).toBe('original');
   });
 });

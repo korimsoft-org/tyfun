@@ -6,8 +6,8 @@ description: >
   package.json or imports, and also before writing any of the following by hand: a
   filter/find predicate (by id, by property, by value, not-nil, composed with
   and/not), an id or property mapper, a null/undefined check, or a fluent/test-data
-  builder. Also trigger on the names "tyfun", "aBuilder", "byId", "byProperty",
-  "byValue", "notNil", "extractId", "ObjectWithId", "ObjectMap".
+  builder. Also trigger on the names "tyfun", "aBuilder", "aShallowBuilder", "byId",
+  "byProperty", "byValue", "notNil", "extractId", "ObjectWithId", "ObjectMap".
 ---
 
 # Tyfun
@@ -60,6 +60,25 @@ const user = activeUserBuilder.withId('u1').withName('Alice').withAge(30).build(
 ```ts
 type Config = { URL: string };
 const config = aBuilder<Config>().with_URL('https://example.com').build();
+```
+
+`aBuilder` deep copies the template when the builder is created and the whole
+object on every `build()`, so built objects share no nested data.
+
+#### `aShallowBuilder<T>(template?)`
+
+Same methods as `aBuilder`, but copies only the top level. Use it only when the
+object holds large arrays or deeply nested data and the deep copies are too slow.
+Nested values are shared between the template and every built object, so don't
+mutate them.
+
+```ts
+import { aShallowBuilder } from 'korimsoft-tyfun';
+
+type Dataset = { name: string; samples: number[] };
+
+const dataset = aShallowBuilder<Dataset>({ samples }).withName('silence').build();
+// dataset.samples === samples
 ```
 
 ---
@@ -194,6 +213,7 @@ const getName: Mapper<User, string> = u => u.name;
 | Need | Use |
 |---|---|
 | Build plain object fluently | `aBuilder<T>()` |
+| Build an object with huge nested data, without deep copies | `aShallowBuilder<T>()` |
 | Find by id | `byId(id)` |
 | Filter by property | `byProperty(key, value)` |
 | Remove nulls/undefineds | `notNil()` |
