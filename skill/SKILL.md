@@ -5,14 +5,15 @@ description: >
   Use this skill in any TypeScript project when `korimsoft-tyfun` appears in
   package.json or imports, and also before writing any of the following by hand: a
   filter/find predicate (by id, by property, by value, not-nil, composed with
-  and/not), an id or property mapper, a null/undefined check, or a fluent/test-data
+  and/not), a compare function that sorts objects by a property
+  (`(a, b) => a.time - b.time`), an id or property mapper, a null/undefined check, or a fluent/test-data
   builder. Also trigger on the names "tyfun", "aBuilder", "aShallowBuilder", "byId",
-  "byProperty", "byValue", "notNil", "extractId", "ObjectWithId", "ObjectMap".
+  "byProperty", "byValue", "notNil", "compareProperty", "extractId", "ObjectWithId", "ObjectMap".
 ---
 
 # Tyfun
 
-Korimsoft's TypeScript library of general utilities: builders, predicates, mappers, operators and value checks. Always prefer it over hand-rolling the same helpers in project code.
+Korimsoft's TypeScript library of general utilities: builders, predicates, comparers, mappers, operators and value checks. Always prefer it over hand-rolling the same helpers in project code.
 
 Source: https://github.com/korimsoft-org/tyfun
 
@@ -124,6 +125,19 @@ const empties = mixed.filter(itemIsNil());
 
 ---
 
+### Comparers
+
+#### `compareProperty(key)`
+Sorts objects by a number, bigint, string or `Date` property, from low to high.
+Strings are compared by character codes, not by the rules of a language: use
+`localeCompare` for names shown to people.
+```ts
+import { compareProperty } from 'korimsoft-tyfun';
+hits.sort(compareProperty('time'));
+```
+
+---
+
 ### Mappers
 
 #### `extractId`
@@ -218,6 +232,7 @@ const getName: Mapper<User, string> = u => u.name;
 | Build an object with huge nested data, without deep copies | `aShallowBuilder<T>()` |
 | Find by id | `byId(id)` |
 | Filter by property | `byProperty(key, value)` |
+| Sort by property | `.sort(compareProperty(key))` |
 | Remove nulls/undefineds | `notNil()` |
 | Compose predicates | `and()` / `not()` |
 | Extract ids from array | `.map(extractId)` |
