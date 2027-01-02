@@ -53,6 +53,7 @@ transformIgnorePatterns: ['/node_modules/(?!(\\.pnpm/)?korimsoft-tyfun)'],
 
 - **Builders** - fluent builders for plain TypeScript objects
 - **Filters / Predicates** - reusable predicate functions for `filter`, `find`, and similar operations
+- **Comparers** - compare functions for `sort`
 - **Mappers** - helpers for extracting and transforming values
 - **Operators** - predicate combinators such as `not` and `and`
 - **Value Checks** - utilities for null and undefined checks
@@ -218,6 +219,25 @@ const values = ['hello', null, 'world', undefined];
 
 const emptyValues = values.filter(itemIsNil());
 ```
+
+## Comparers
+
+### `compareProperty(propertyName)`
+
+Creates a compare function that sorts objects by a property, from low to high.
+
+```typescript
+import { compareProperty } from 'korimsoft-tyfun';
+
+const hits = [
+  { drum: 'snare', time: 1.5 },
+  { drum: 'kick', time: 0 }
+];
+
+hits.sort(compareProperty('time')); // kick, snare
+```
+
+The property has to be a number, a bigint, a string or a `Date`, and must not be optional. Strings are compared by their character codes, as `<` does: `'Zoe'` comes before `'alice'`. As with any compare function, `sort` changes the array itself, and items with equal values keep their order.
 
 ## Mappers
 
@@ -405,6 +425,11 @@ The package currently exports:
 - `byValue`
 - `notNil`
 - `itemIsNil`
+
+### Comparers
+
+- `compareProperty`
+- `Comparable`
 
 ### Mappers
 
